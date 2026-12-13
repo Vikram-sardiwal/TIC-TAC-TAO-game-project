@@ -1,6 +1,7 @@
 
 #include <stdio.h>
-void system();
+#include <stdlib.h>
+
 char board[] = {'0','1','2','3','4','5','6','7','8','9'};
 
 void printbord();
@@ -10,7 +11,7 @@ int main()
 {
     int player = 1, input, status = -1;
     char marks;
-
+    printbord();
     while (status == -1)
     {
         marks = (player == 1) ? 'x' : 'o';
@@ -55,7 +56,11 @@ int main()
 
 void printbord()
 {
-    system("cls");
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
     printf("\n=== TIC TAC TOE ===\n\n");
     printf("   %c | %c | %c \n", board[1], board[2], board[3]);
     printf("  ---|---|---\n");
